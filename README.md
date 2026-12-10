@@ -1,19 +1,25 @@
 # Đọc tin nhắn Facebook
 
-Trình xem bản sao tin nhắn Facebook, xử lý trực tiếp trong trình duyệt trên thiết bị. File JSON và nội dung chat không được tải lên máy chủ.
+Trình xem bản sao tin nhắn Facebook chạy hoàn toàn trên thiết bị; nội dung không được tải lên website.
 
-## Dùng trên máy tính
+## Mở một file duy nhất
 
-Mở `index.html` bằng Chrome, Edge hoặc Firefox rồi chọn JSON cuộc trò chuyện (thường là `message_1.json`). Với cuộc trò chuyện dài, ứng dụng chỉ dựng một phần tin nhắn để giữ giao diện mượt; dùng nút tải tin cũ/mới hơn để xem tiếp. Ô tìm kiếm dò cả cuộc trò chuyện và cho phép nhảy tới tin cùng các tin xung quanh.
+Trong bản tải thông tin Facebook, chọn định dạng JSON và tải đủ **Tin nhắn** cùng **Ảnh và video**. Facebook thường cung cấp các tệp này trong một file ZIP. Mở trang ứng dụng rồi chọn ZIP đó một lần. Nếu ZIP có nhiều cuộc trò chuyện, chọn cuộc trò chuyện muốn xem. Ứng dụng ghép các phần `message_1.json`, `message_2.json`… theo thứ tự và chỉ giải nén media khi cuộn tới.
 
-Lần đầu dùng media, chọn **Kết nối thư mục media** và chọn thư mục media thuộc đúng bản tải Facebook. Dòng trạng thái cho biết số tệp khớp. Một số trình duyệt không lưu quyền thư mục lâu dài.
+Nếu đã giải nén bản tải xuống, có thể mở riêng file JSON như trước. JSON đơn lẻ không chứa dữ liệu ảnh/video; muốn xem media thì cần mở ZIP gốc hoặc cấp thư mục media.
 
-## Dùng như app trên iPhone
+## Dùng trên iPhone
 
-Để Safari cho phép cài lên Màn hình chính, đặt các file `index.html`, `manifest.webmanifest`, `sw.js`, `apple-touch-icon.png`, `icon-192.png` và `icon-512.png` cùng một thư mục trên một website HTTPS. Sau đó mở địa chỉ website bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính**. Mở biểu tượng mới sẽ chạy ở chế độ toàn màn hình và khung ứng dụng có thể mở lại khi offline.
+1. Mở [Đọc tin nhắn Facebook](https://b4ejji.github.io/facebook-message-reader/) bằng Safari.
+2. Chạm nút Chia sẻ → **Thêm vào Màn hình chính** → **Thêm**. Mở biểu tượng mới để dùng như app.
+3. Trong ứng dụng, chọn file ZIP Facebook trong ứng dụng Tệp. ZIP lớn có thể mất một lúc để đọc danh mục; ảnh và video được mở dần khi cần.
 
-Mở `index.html` trực tiếp từ máy tính hoặc ứng dụng Tệp không tạo được bản cài Safari. Bản iPhone có thanh trên gọn, nút chọn JSON, tìm kiếm và menu `•••` cho TXT/HTML/PDF. Chọn JSON từ ứng dụng Tệp; ứng dụng vẫn xử lý nội dung trên thiết bị. Muốn xem ảnh/video, cần có các tệp media tương ứng trên iPhone và cấp quyền truy cập; bản tải JSON một mình có thể chỉ hiện tên tệp đính kèm.
+Safari iOS cần hỗ trợ `DecompressionStream` để mở ZIP nén (iOS/iPadOS 16.4 trở lên thường có hỗ trợ). Nếu ZIP không mở được, cập nhật iOS/Safari hoặc giải nén ZIP trong ứng dụng Tệp rồi chọn JSON.
 
-## Xuất và quyền riêng tư
+## Tìm kiếm và lưu
 
-`TXT` phù hợp để lưu/đọc nhanh trên iPhone; `HTML` tạo bản xem bong bóng riêng; `PDF` dùng hộp thoại in của trình duyệt và có thể mất nhiều thời gian với hội thoại dài. Không tải JSON hoặc thư mục media riêng tư lên website hosting: chỉ triển khai các file ứng dụng ở trên.
+Tìm kiếm dò toàn bộ cuộc trò chuyện đã tải, kể cả tin chưa được vẽ trên màn hình, rồi nhảy tới tin cùng ngữ cảnh. Có thể lưu TXT để đọc nhẹ trên điện thoại, HTML để xem dạng bong bóng hoặc PDF để in.
+
+## Phát triển
+
+GitHub Pages cần các file `index.html`, `manifest.webmanifest`, `sw.js`, `apple-touch-icon.png`, `icon-192.png` và `icon-512.png` cùng ở thư mục gốc. Chỉ triển khai mã ứng dụng; không đưa ZIP, JSON hay media riêng tư lên GitHub.
