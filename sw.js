@@ -1,4 +1,4 @@
-const CACHE = 'facebook-chat-reader-v1';
+const CACHE = 'facebook-chat-reader-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
